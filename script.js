@@ -5,15 +5,21 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 /* reveal on scroll + nav highlight + progress */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 $$('.reveal').forEach(e=>io.observe(e));
-const links=$$('#menu a');
+const links=$$('#menu a');const tabs=$$('.tabs a');
 function onScroll(){
   const h=document.documentElement;
   $('#progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
   let cur=null;$$('section[id]').forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});
-  links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  tabs.forEach(a=>a.classList.toggle('active',a.dataset.t===cur));
 }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
+/* menu sheet */
+const sheet=$('#sheet');const setSheet=o=>{sheet.classList.toggle('open',o);document.body.style.overflow=o?'hidden':''};
+$('#openMenu').onclick=$('#moreBtn').onclick=()=>setSheet(true);
+$('#sheetBg').onclick=()=>setSheet(false);
+links.forEach(a=>a.addEventListener('click',()=>setSheet(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setSheet(false)});
 /* search: highlights matching sections */
 $('#search').addEventListener('input',e=>{
   const q=e.target.value.trim().toLowerCase();
@@ -61,7 +67,7 @@ function drawMat(hl){
       slots+=`<div class="slot ${has?'has':''} ${hl&&hl.id===h.id&&hl.i===i?'hl':''}" style="--c:var(--${h.id==='forest'?'forest':h.id==='grass'?'grass':'wet'})">`+
         (has?`<svg class="bird" viewBox="0 0 64 40"><use href="#birdsym"/></svg><div>${'<span class="egg"></span>'.repeat(Math.floor((st.eggs+i)/st.birds))}</div>`:`<span class="cost">${i+1}<br>${EGGCOST[i]} egg${EGGCOST[i]===1?'':'s'}</span>`)+`</div>`;
     }
-    return `<div class="habrow ${h.cls}"><button class="hablabel" data-h="${h.id}" title="Click to add a bird">${h.name}<br><small>+bird</small></button>${slots}</div>`;
+    return `<div class="habrow ${h.cls}"><button class="hablabel" data-h="${h.id}" title="Tap to add a bird"><span>${h.name}</span><small>+ bird</small></button>${slots}</div>`;
   }).join('')+`<div id="res">Eggs on mat: <span id="eggTotal">${total('eggs')}</span> · Food: <span id="foodTotal">${S.food}</span> · Cards: <span id="cardTotal">${S.cards}</span></div>`;
   $$('.hablabel').forEach(b=>b.onclick=()=>{const s=state[b.dataset.h];if(s.birds<5){s.birds++;drawMat({id:b.dataset.h,i:s.birds-1});say(`Bird placed in column ${s.birds}. It would cost <b>${EGGCOST[s.birds-1]}</b> egg(s) to play.`)}else say('Row full – 5 birds max.')});
 }

@@ -14,25 +14,25 @@
   <symbol id="birdsym" viewBox="0 0 64 40"><g class="flap"><path d="M32 22C24 6 10 2 0 6c10 2 16 8 20 20zM32 22c8-16 22-20 32-16-10 2-16 8-20 20z"/></g><ellipse cx="32" cy="24" rx="7" ry="9"/><circle cx="32" cy="12" r="4"/></symbol>
 </svg>
 
-<nav>
-  <div class="wrap">
-    <a class="logo" href="#top">🪶 Wingspan</a>
-    <ul id="menu">
-      <li><a href="#overview">Overview</a></li>
-      <li><a href="#setup">Setup</a></li>
-      <li><a href="#turn">Your Turn</a></li>
-      <li><a href="#actions">Actions</a></li>
-      <li><a href="#cards">Bird Cards</a></li>
-      <li><a href="#powers">Powers</a></li>
-      <li><a href="#feeder">Birdfeeder</a></li>
-      <li><a href="#rounds">Rounds</a></li>
-      <li><a href="#scoring">Scoring</a></li>
-      <li><a href="#faq">FAQ</a></li>
-    </ul>
-    <input id="search" type="search" placeholder="🔍 Find a rule…" aria-label="Search rules">
-  </div>
-  <div id="progress"></div>
+<header class="top"><b>🪶 Wingspan</b><button id="openMenu" aria-label="Menu">☰</button><div id="progress"></div></header>
+<nav class="tabs" aria-label="Sections">
+  <a href="#overview" data-t="overview"><span>🏠</span>Overview</a>
+  <a href="#setup" data-t="setup"><span>🧰</span>Setup</a>
+  <a href="#actions" data-t="actions"><span>🎯</span>Actions</a>
+  <a href="#scoring" data-t="scoring"><span>🏆</span>Scoring</a>
+  <button id="moreBtn"><span>☰</span>All rules</button>
 </nav>
+<div class="sheet" id="sheet"><div class="bg" id="sheetBg"></div><div class="panel">
+  <div class="grab"></div>
+  <input id="search" type="search" placeholder="🔍 Search rules (e.g. eggs, tuck, pink)…" aria-label="Search rules">
+  <div class="menu" id="menu">
+    <a href="#overview"><i>🌍</i>Overview</a><a href="#setup"><i>🧰</i>Setup</a>
+    <a href="#turn"><i>🔁</i>Your turn</a><a href="#actions"><i>🎯</i>4 Actions</a>
+    <a href="#cards"><i>🃏</i>Bird cards</a><a href="#powers"><i>⚡</i>Powers</a>
+    <a href="#feeder"><i>🎲</i>Birdfeeder</a><a href="#rounds"><i>⏱️</i>Rounds</a>
+    <a href="#scoring"><i>🏆</i>Scoring</a><a href="#faq"><i>❓</i>FAQ</a>
+  </div>
+</div></div>
 
 <header class="hero" id="top">
   <svg class="flyer" style="top:15%;animation-duration:22s"><use href="#birdsym"/></svg>
@@ -40,7 +40,7 @@
   <svg class="flyer" style="top:65%;width:80px;animation-duration:26s;animation-delay:-15s"><use href="#birdsym"/></svg>
   <h1>Wingspan</h1>
   <p>A friendly, illustrated guide to the rules of the engine-building bird-collecting board game.</p>
-  <a class="btn" href="#overview">Start learning</a> <a class="btn alt" href="#actions">Jump to actions</a>
+  <div class="cta"><a class="btn" href="#overview">Start learning</a><a class="btn alt" href="#actions">Jump to actions</a></div>
   <div class="stats">
     <div class="stat"><b>1–5</b>players</div><div class="stat"><b>4</b>rounds</div>
     <div class="stat"><b>~60</b>minutes</div><div class="stat"><b>1</b>action per turn</div>
@@ -50,9 +50,9 @@
 <main class="wrap">
 
 <section id="overview" data-s>
-  <h2 class="reveal"><span><small>Section 1</small>The Big Picture</span></h2>
+  <span class="eyebrow">Section 1</span><h2 class="reveal">The Big Picture</h2>
   <p class="lead reveal">You are a bird enthusiast attracting birds to your wildlife preserve. Each bird you play lives in a habitat and gives you powers. <strong>The player with the most points after 4 rounds wins.</strong></p>
-  <div class="grid">
+  <div class="swipe">
     <div class="card reveal forest"><span class="pill">Forest</span><h4>🌲 Gain food</h4><p>Take food dice from the birdfeeder. Birds here make this action stronger.</p></div>
     <div class="card reveal grass"><span class="pill">Grassland</span><h4>🌾 Lay eggs</h4><p>Put eggs on your birds. Eggs are points and also pay for new birds.</p></div>
     <div class="card reveal wetland"><span class="pill">Wetland</span><h4>💧 Draw cards</h4><p>Take bird cards from the tray or the deck.</p></div>
@@ -64,7 +64,7 @@
 </section>
 
 <section id="setup" data-s>
-  <h2 class="reveal"><span><small>Section 2</small>Setup</span></h2>
+  <span class="eyebrow">Section 2</span><h2 class="reveal">Setup</h2>
   <div class="steps">
     <div class="step reveal"><div><b>Shared area</b><p>Put the <b>birdfeeder</b> (dice tower) in reach and drop in the <b>5 food dice</b>. Shuffle the bird deck and lay <b>3 face-up cards</b> as the <em>bird tray</em>. Place the <b>round goal board</b> with the <b>4 round goal tiles</b> in position (one per round).</p></div></div>
     <div class="step reveal"><div><b>Each player takes</b><p>A <b>player mat</b> and <b>8 action cubes</b> (of one colour).</p></div></div>
@@ -76,7 +76,7 @@
 </section>
 
 <section id="turn" data-s>
-  <h2 class="reveal"><span><small>Section 3</small>Anatomy of a Turn</span></h2>
+  <span class="eyebrow">Section 3</span><h2 class="reveal">Anatomy of a Turn</h2>
   <p class="lead reveal">On your turn you place <b>one action cube</b> on the action you want, do it, then your birds in that row activate. That's it.</p>
   <div class="steps">
     <div class="step reveal"><div><b>Choose an action</b><p>Play a bird, gain food, lay eggs, or draw cards. Place one of your cubes on the leftmost open spot on the matching habitat row (the spot shows your reward).</p></div></div>
@@ -91,8 +91,8 @@
 </section>
 
 <section id="actions" data-s>
-  <h2 class="reveal"><span><small>Section 4</small>The Four Actions</span></h2>
-  <p class="lead reveal">Try it yourself. Click a habitat name to place a bird (just for show), then pick an action to see what you gain.</p>
+  <span class="eyebrow">Section 4</span><h2 class="reveal">The Four Actions</h2>
+  <p class="lead reveal">Try it yourself. Tap a habitat bar to place a bird (just for show), then pick an action to see what you gain.</p>
 
   <div class="mat reveal" id="mat"></div>
   <div class="controls">
@@ -105,7 +105,7 @@
   <div class="tip warn"><b>Unverified numbers:</b> the rewards in this demo are illustrative. The exact amounts printed on your player mat always win.</div>
   <div id="log">Place birds by clicking a habitat's name, then pick an action.</div>
 
-  <div class="grid">
+  <div class="swipe">
     <div class="card reveal"><h4>🐦 Play a bird</h4>
       <ol><li>Pick a bird card from your hand.</li><li>Pay its <b>food cost</b> (return tokens to supply).</li>
       <li>Pay <b>eggs</b> from any of your birds, depending on the column: <b>0, 1, 1, 2, 2</b>.</li>
@@ -122,7 +122,7 @@
 </section>
 
 <section id="cards" data-s>
-  <h2 class="reveal"><span><small>Section 5</small>Reading a Bird Card</span></h2>
+  <span class="eyebrow">Section 5</span><h2 class="reveal">Reading a Bird Card</h2>
   <p class="lead reveal">Tap the numbers on the card to learn what each part means.</p>
   <div class="anat">
     <div class="bcard reveal" id="bcard">
@@ -148,7 +148,7 @@
 </section>
 
 <section id="powers" data-s>
-  <h2 class="reveal"><span><small>Section 6</small>Bird Powers</span></h2>
+  <span class="eyebrow">Section 6</span><h2 class="reveal">Bird Powers</h2>
   <p class="lead reveal">Power colour = timing. Learn the three colours and you know when everything happens.</p>
   <div class="powers">
     <div class="power brown reveal"><h4>🟤 Brown – "When activated"</h4><p>Triggers when you take an action on <b>that habitat's row</b>. Row is resolved right to left.</p></div>
@@ -163,7 +163,7 @@
 </section>
 
 <section id="feeder" data-s>
-  <h2 class="reveal"><span><small>Section 7</small>The Birdfeeder</span></h2>
+  <span class="eyebrow">Section 7</span><h2 class="reveal">The Birdfeeder</h2>
   <p class="lead reveal">Five dice in the feeder; you choose which food to take. A die shows one food, or a split face meaning <i>invertebrate or seed</i> (pick when you take it).</p>
   <div class="feeder" id="feeder"></div>
   <button class="btn sm" id="roll">🎲 Reroll the feeder</button> <button class="btn sm alt" id="takeDie">Take a random die</button>
@@ -175,7 +175,7 @@
 </section>
 
 <section id="rounds" data-s>
-  <h2 class="reveal"><span><small>Section 8</small>Rounds &amp; Goals</span></h2>
+  <span class="eyebrow">Section 8</span><h2 class="reveal">Rounds &amp; Goals</h2>
   <p class="lead reveal">The game has 4 rounds. Each round has its own goal you compete over.</p>
   <div class="steps">
     <div class="step reveal"><div><b>Play turns</b><p>Take turns until everyone has used all their cubes. Cubes: 8, 7, 6, 5.</p></div></div>
@@ -188,7 +188,7 @@
 </section>
 
 <section id="scoring" data-s>
-  <h2 class="reveal"><span><small>Section 9</small>End of Game Scoring</span></h2>
+  <span class="eyebrow">Section 9</span><h2 class="reveal">End of Game Scoring</h2>
   <p class="lead reveal">After round 4, add up these six things. Enter yours to try the calculator.</p>
   <div class="score" id="score"></div>
   <div class="total" id="total">Total <span>0</span></div>
@@ -196,7 +196,7 @@
 </section>
 
 <section id="faq" data-s>
-  <h2 class="reveal"><span><small>Section 10</small>FAQ &amp; Tips</span></h2>
+  <span class="eyebrow">Section 10</span><h2 class="reveal">FAQ &amp; Tips</h2>
   <details open><summary>Do I have to use brown powers?</summary>Powers are optional unless they say otherwise, but you resolve them right to left, one at a time.</details>
   <details><summary>Can I play a bird with no eggs?</summary>Yes in the first column (0 eggs). Later columns cost 1 or 2 eggs.</details>
   <details><summary>What if the deck runs out?</summary>Shuffle the discard pile to form a new deck.</details>

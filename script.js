@@ -17,7 +17,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 /* menu sheet */
 const sheet=$('#sheet');const setSheet=o=>{sheet.classList.toggle('open',o);document.body.style.overflow=o?'hidden':''};
 $('#openMenu').onclick=$('#moreBtn').onclick=()=>setSheet(true);
-$('#sheetBg').onclick=()=>setSheet(false);
+$('#sheetBg').onclick=$('#closeMenu').onclick=()=>setSheet(false);
 links.forEach(a=>a.addEventListener('click',()=>setSheet(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape')setSheet(false)});
 /* search: highlights matching sections */

@@ -7,14 +7,14 @@
 <meta name="description" content="An illustrated, animated, searchable guide to the rules of the Wingspan board game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
   <symbol id="birdsym" viewBox="0 0 64 40"><g class="flap"><path d="M32 22C24 6 10 2 0 6c10 2 16 8 20 20zM32 22c8-16 22-20 32-16-10 2-16 8-20 20z"/></g><ellipse cx="32" cy="24" rx="7" ry="9"/><circle cx="32" cy="12" r="4"/></symbol>
 </svg>
 
-<header class="top"><b>🪶 Wingspan</b><button id="openMenu" aria-label="Menu">☰</button><div id="progress"></div></header>
+<header class="top"><button id="openMenu" aria-label="Menu">☰</button><b>🪶 Wingspan</b><div id="progress"></div></header>
 <nav class="tabs" aria-label="Sections">
   <a href="#overview" data-t="overview"><span>🏠</span>Overview</a>
   <a href="#setup" data-t="setup"><span>🧰</span>Setup</a>
@@ -23,8 +23,8 @@
   <button id="moreBtn"><span>☰</span>All rules</button>
 </nav>
 <div class="sheet" id="sheet"><div class="bg" id="sheetBg"></div><div class="panel">
-  <div class="grab"></div>
-  <input id="search" type="search" placeholder="🔍 Search rules (e.g. eggs, tuck, pink)…" aria-label="Search rules">
+  <div class="head"><b>🪶 Wingspan</b><button id="closeMenu" aria-label="Close">✕</button></div>
+  <input id="search" type="search" placeholder="🔍 Search rules…" aria-label="Search rules">
   <div class="menu" id="menu">
     <a href="#overview"><i>🌍</i>Overview</a><a href="#setup"><i>🧰</i>Setup</a>
     <a href="#turn"><i>🔁</i>Your turn</a><a href="#actions"><i>🎯</i>4 Actions</a>
@@ -207,6 +207,6 @@
 </section>
 </main>
 <footer>Made with 🪶 for new players. Not affiliated with Stonemaier Games.</footer>
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
